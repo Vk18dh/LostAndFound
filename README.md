@@ -3,10 +3,10 @@
 A beginner-friendly REST API built with **Python**, **FastAPI**, **SQLite**, **SQLAlchemy**, **Pydantic**, and **Uvicorn**.
 
 ## Current Status
-**Phase 2 – Database**
-- Configured SQLite (`lost_and_found.db`) and SQLAlchemy (`app/database.py`)
-- Created ORM models (`User`, `Item`, `Claim`) with primary keys, foreign keys, and relationships (`app/models.py`)
-- Auto-created database tables on startup and added `GET /health` database check
+**Phase 4 – Item APIs**
+- Added Item schemas (`ItemCreate`, `ItemUpdate`, `ItemResponse`) in `app/schemas.py`
+- Implemented Item business logic in `app/services/item_service.py`
+- Added Item router (`app/routers/items.py`) with `POST /items/lost`, `POST /items/found`, `GET /items`, `GET /items/search`, `GET /items/{item_id}`, `PUT /items/{item_id}`, and `DELETE /items/{item_id}`
 
 ## How to Run the Server (Windows PowerShell)
 

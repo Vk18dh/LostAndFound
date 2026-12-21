@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app import models
 from app.database import Base, engine, get_db
+from app.routers import items, users
 
 # Create all database tables defined in `models.py` if they do not exist yet.
 Base.metadata.create_all(bind=engine)
@@ -15,8 +16,12 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="Campus Lost & Found Management System",
     description="A beginner-friendly REST API for reporting lost and found campus items and managing ownership claims.",
-    version="0.2.0",
+    version="0.4.0",
 )
+
+# Register modular routers so their endpoints become part of the main API.
+app.include_router(users.router)
+app.include_router(items.router)
 
 
 # A decorator (`@app.get("/")`) tells FastAPI:
