@@ -1,0 +1,15 @@
+# Python virtual environment (recreated locally with `pip install -r requirements.txt`)
+venv/
+.venv/
+
+# Python bytecode cache
+__pycache__/
+*.py[cod]
+
+# Local SQLite database file (created automatically at runtime)
+*.db
+*.sqlite3
+
+# IDE / OS files
+.vscode/
+.DS_Store
