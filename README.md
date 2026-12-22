@@ -6,8 +6,9 @@ A beginner-friendly, modular REST API built with **Python**, **FastAPI**, **SQLi
 
 ## Why This GitHub Repository Was Created
 
-1. **Solving a Real Campus Problem**: College students frequently lose personal belongings such as ID cards, wallets, laptops, keys, and headphones. Without a centralized backend system, there is no structured way to report lost items, log found items, search belongings, or verify ownership claims safely.
-2. **Hands-On Backend & Postman Learning**: This repository serves as a step-by-step learning project built from scratch—phase by phase—to understand how a production-style REST API works internally and how to test APIs thoroughly using **Postman** and **Swagger UI**.
+1. **Primary Goal — Learning Postman & API Testing from Scratch**: My main motivation for building this project is to master **Postman**—starting from sending manual HTTP requests, inspecting responses and status codes, working with query parameters and JSON request bodies, all the way to organizing Collections, Environment Variables, automated test scripts/assertions, and running end-to-end workflows with the Collection Runner.
+2. **Solving a Real Campus Problem**: College students frequently lose personal belongings such as ID cards, wallets, laptops, keys, and headphones. This REST API provides a centralized backend to report lost items, register found items, search belongings, and verify ownership claims safely.
+3. **Understanding Backend Architecture Step by Step**: Built phase by phase to learn how FastAPI, SQLAlchemy, Pydantic, SQLite, and Uvicorn fit together in a clean modular backend.
 
 ---
 
@@ -99,6 +100,25 @@ smart_campus/
 
 ### Version Control (Git & GitHub)
 - Using `.gitignore` to keep `venv/`, `__pycache__/`, and local `*.db` files out of Git history while committing clean source code.
+
+---
+
+## Postman Concepts Studied & Practiced
+
+### Practiced Across Phases 1–6
+- **Requests vs. Responses**: Understanding what a client sends (method, URL, headers, body) vs. what the backend returns (status code, response body, headers, response time, and size).
+- **HTTP Methods in Postman**: Selecting `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` from the request method dropdown and knowing when each is used.
+- **URL & Path Variables**: Entering local endpoints (`http://127.0.0.1:8000/...`) and passing resource IDs in paths (`/users/1`, `/items/2`, `/claims/1`).
+- **Query Parameters (`Params` Tab)**: Building filtered search requests (`/items/search?name=wallet&location=library`, `/claims?status=approved`) using key-value rows in Postman's **Params** tab.
+- **Request Bodies (`Body` → `raw` → `JSON`)**: Sending structured JSON payloads for creating users, reporting lost/found items, updating items, and submitting/reviewing claims.
+- **Headers**: Observing how Postman automatically sets `Content-Type: application/json` for raw JSON requests and inspecting server response headers (`content-type`, `server`, `content-length`).
+- **Reading Status Codes & Error Payloads**: Distinguishing successful responses (`200 OK`, `201 Created`) from client/business errors (`400`, `403`, `404`, `405`, `409`, `422`) through both happy-path and deliberately invalid test requests.
+
+### Upcoming in Phases 7–9
+- **Collections & Folders**: Grouping requests cleanly by resource (`System`, `Users`, `Items`, `Claims`).
+- **Variables (Environment & Collection Variables)**: Reusing `base_url` and saving dynamic IDs (`user_id`, `item_id`, `claim_id`) across chained requests.
+- **Automated Test Scripts & Assertions**: Writing JavaScript `pm.test(...)` and `pm.expect(...)` checks inside Postman's **Scripts / Tests** tab.
+- **Collection Runner & Exportable Collection**: Running the entire API test suite automatically in sequence and exporting a shareable Postman `.json` collection file.
 
 ---
 
