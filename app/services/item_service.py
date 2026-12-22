@@ -49,12 +49,21 @@ def search_items(
     location: str | None = None,
 ) -> list[models.Item]:
     """Search items using case-insensitive partial matching on category, name, and location."""
+    has_category = bool(category and category.strip())
+    has_name = bool(name and name.strip())
+    has_location = bool(location and location.strip())
+    if not (has_category or has_name or has_location):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Provide at least one non-empty search filter: category, name, or location.",
+        )
+
     query = db.query(models.Item)
-    if category and category.strip():
+    if has_category:
         query = query.filter(models.Item.category.ilike(f"%{category.strip()}%"))
-    if name and name.strip():
+    if has_name:
         query = query.filter(models.Item.name.ilike(f"%{name.strip()}%"))
-    if location and location.strip():
+    if has_location:
         query = query.filter(models.Item.location.ilike(f"%{location.strip()}%"))
     return query.order_by(models.Item.id).all()
 
@@ -89,8 +98,22 @@ def update_item(db: Session, item_id: int, item_data: schemas.ItemUpdate) -> mod
 
 
 def delete_item(db: Session, item_id: int) -> dict[str, str]:
-    """Delete an item by ID and return a confirmation message."""
+    """Delete an item by ID unless it has active (pending) or approved claims."""
     item = get_item_by_id(db, item_id)
+    blocking_claim = (
+        db.query(models.Claim)
+        .filter(
+            models.Claim.item_id == item_id,
+            models.Claim.status.in_(["pending", "approved"]),
+        )
+        .first()
+    )
+    if blocking_claim:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Cannot delete item {item_id} because it has a '{blocking_claim.status}' claim (ID {blocking_claim.id}).",
+        )
+
     item_name = item.name
     db.delete(item)
     db.commit()

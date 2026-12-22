@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class UserCreate(BaseModel):
@@ -32,6 +32,18 @@ class UserCreate(BaseModel):
         local_part, domain_part = cleaned.split("@", 1)
         if not local_part or "." not in domain_part or domain_part.startswith(".") or domain_part.endswith("."):
             raise ValueError("Please provide a valid email domain (e.g., user@campus.edu).")
+        return cleaned
+
+    @field_validator("phone")
+    @classmethod
+    def validate_phone(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        if len(cleaned) < 7:
+            raise ValueError("Phone number must be at least 7 characters long.")
         return cleaned
 
 
@@ -137,6 +149,13 @@ class ItemUpdate(BaseModel):
         cleaned = value.strip()
         return cleaned if cleaned else None
 
+    @model_validator(mode="after")
+    def reject_explicit_nulls_for_required_fields(self):
+        for field_name in ("name", "category", "location", "status"):
+            if field_name in self.model_fields_set and getattr(self, field_name) is None:
+                raise ValueError(f"'{field_name}' cannot be null.")
+        return self
+
 
 class ItemResponse(BaseModel):
     """Response schema returned when sending item details back to the client."""
@@ -152,3 +171,68 @@ class ItemResponse(BaseModel):
     status: str
     date_reported: datetime
     reported_by_id: int
+
+
+# -------------------- Claim Schemas (Phase 5) --------------------
+
+
+class ClaimCreate(BaseModel):
+    """Request schema for submitting an ownership claim on a found item."""
+
+    item_id: int = Field(..., gt=0, examples=[2])
+    claimant_id: int = Field(..., gt=0, examples=[1])
+    proof_description: str = Field(
+        ...,
+        min_length=5,
+        max_length=500,
+        examples=["Silver steel bottle with a small dent near the cap"],
+    )
+
+    @field_validator("proof_description")
+    @classmethod
+    def validate_proof(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 5:
+            raise ValueError("Proof description must contain at least 5 non-space characters.")
+        return cleaned
+
+
+class ClaimReview(BaseModel):
+    """
+    Request schema for an administrator to approve or reject a claim via PATCH /claims/{claim_id}.
+    """
+
+    admin_id: int = Field(..., gt=0, examples=[2])
+    status: Literal["approved", "rejected"]
+    admin_notes: str | None = Field(
+        default=None,
+        max_length=300,
+        examples=["Verified student details and bottle dent in person."],
+    )
+    mark_returned: bool = Field(
+        default=True,
+        description="When approving, marks the item status as 'returned' (true) or 'claimed' (false).",
+    )
+
+    @field_validator("admin_notes")
+    @classmethod
+    def clean_notes(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned if cleaned else None
+
+
+class ClaimResponse(BaseModel):
+    """Response schema returned when sending claim details back to the client."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    item_id: int
+    claimant_id: int
+    proof_description: str
+    status: str
+    admin_notes: str | None
+    created_at: datetime
+    reviewed_at: datetime | None

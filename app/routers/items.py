@@ -1,6 +1,6 @@
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Path, Query, status
 from sqlalchemy.orm import Session
 
 from app import schemas
@@ -48,18 +48,28 @@ def search_items(
 
 
 @router.get("/{item_id}", response_model=schemas.ItemResponse)
-def get_item_by_id(item_id: int, db: Session = Depends(get_db)):
+def get_item_by_id(
+    item_id: int = Path(..., gt=0, description="Positive integer ID of the item"),
+    db: Session = Depends(get_db),
+):
     """Retrieve a single item by its ID."""
     return item_service.get_item_by_id(db, item_id)
 
 
 @router.put("/{item_id}", response_model=schemas.ItemResponse)
-def update_item(item_id: int, item_data: schemas.ItemUpdate, db: Session = Depends(get_db)):
+def update_item(
+    item_data: schemas.ItemUpdate,
+    item_id: int = Path(..., gt=0, description="Positive integer ID of the item"),
+    db: Session = Depends(get_db),
+):
     """Update an item's details or status."""
     return item_service.update_item(db, item_id, item_data)
 
 
 @router.delete("/{item_id}")
-def delete_item(item_id: int, db: Session = Depends(get_db)):
+def delete_item(
+    item_id: int = Path(..., gt=0, description="Positive integer ID of the item"),
+    db: Session = Depends(get_db),
+):
     """Delete an item record by its ID."""
     return item_service.delete_item(db, item_id)

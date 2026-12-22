@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Path, status
 from sqlalchemy.orm import Session
 
 from app import models, schemas
@@ -38,7 +38,10 @@ def get_all_users(db: Session = Depends(get_db)):
 
 
 @router.get("/{user_id}", response_model=schemas.UserResponse)
-def get_user_by_id(user_id: int, db: Session = Depends(get_db)):
+def get_user_by_id(
+    user_id: int = Path(..., gt=0, description="Positive integer ID of the user"),
+    db: Session = Depends(get_db),
+):
     """Retrieve a single user by their unique ID."""
     user = db.query(models.User).filter(models.User.id == user_id).first()
     if not user:
