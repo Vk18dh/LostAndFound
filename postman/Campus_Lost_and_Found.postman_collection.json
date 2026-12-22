@@ -1,0 +1,766 @@
+{
+  "info": {
+    "_postman_id": "a7f3c2d1-90b4-4e58-8f1a-1234567890ab",
+    "name": "Campus Lost & Found API",
+    "description": "Complete manual requests and automated E2E test suite for the Campus Lost & Found Management System REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - System",
+      "item": [
+        {
+          "name": "Root Welcome",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Database Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Users",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Nair\",\n  \"email\": \"priya_{{$timestamp}}_{{$randomInt}}@campus.edu\",\n  \"phone\": \"9876501234\",\n  \"role\": \"student\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "List All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/:user_id",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":user_id"],
+              "variable": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Items",
+      "item": [
+        {
+          "name": "Report Lost Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Blue Sony Headphones\",\n  \"description\": \"Wireless over-ear headphones in a black pouch\",\n  \"category\": \"Electronics\",\n  \"location\": \"Computer Lab 3\",\n  \"reported_by_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/items/lost",
+              "host": ["{{base_url}}"],
+              "path": ["items", "lost"]
+            }
+          }
+        },
+        {
+          "name": "Report Found Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Casio Scientific Calculator\",\n  \"description\": \"Black fx-991EX with sticker on back\",\n  \"category\": \"Electronics\",\n  \"location\": \"Auditorium Row B\",\n  \"reported_by_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/items/found",
+              "host": ["{{base_url}}"],
+              "path": ["items", "found"]
+            }
+          }
+        },
+        {
+          "name": "List All Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items",
+              "host": ["{{base_url}}"],
+              "path": ["items"]
+            }
+          }
+        },
+        {
+          "name": "Search Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/search?category=Electronics&name=calculator&location=auditorium",
+              "host": ["{{base_url}}"],
+              "path": ["items", "search"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Electronics"
+                },
+                {
+                  "key": "name",
+                  "value": "calculator"
+                },
+                {
+                  "key": "location",
+                  "value": "auditorium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/:item_id",
+              "host": ["{{base_url}}"],
+              "path": ["items", ":item_id"],
+              "variable": [
+                {
+                  "key": "item_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location\": \"Auditorium Lost & Found Desk\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/items/:item_id",
+              "host": ["{{base_url}}"],
+              "path": ["items", ":item_id"],
+              "variable": [
+                {
+                  "key": "item_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/:item_id",
+              "host": ["{{base_url}}"],
+              "path": ["items", ":item_id"],
+              "variable": [
+                {
+                  "key": "item_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Claims",
+      "item": [
+        {
+          "name": "Submit Ownership Claim",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": 2,\n  \"claimant_id\": 1,\n  \"proof_description\": \"Black Casio fx-991EX with a small yellow star sticker on the back\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/claims",
+              "host": ["{{base_url}}"],
+              "path": ["claims"]
+            }
+          }
+        },
+        {
+          "name": "List Claims",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/claims",
+              "host": ["{{base_url}}"],
+              "path": ["claims"]
+            }
+          }
+        },
+        {
+          "name": "Admin Review Claim",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"admin_id\": 2,\n  \"status\": \"approved\",\n  \"admin_notes\": \"Sticker verified at desk\",\n  \"mark_returned\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/:claim_id",
+              "host": ["{{base_url}}"],
+              "path": ["claims", ":claim_id"],
+              "variable": [
+                {
+                  "key": "claim_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Automated E2E Suite",
+      "item": [
+        {
+          "name": "01 - Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Database is connected\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.status).to.eql(\"healthy\");",
+                  "    pm.expect(data.database).to.eql(\"connected\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "02 - Create Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Student created (201)\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(data.role).to.eql(\"student\");",
+                  "    pm.expect(data.id).to.be.a(\"number\");",
+                  "});",
+                  "pm.environment.set(\"student_id\", data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Runner Student\",\n  \"email\": \"student_{{$timestamp}}_{{$randomInt}}@campus.edu\",\n  \"phone\": \"9876543210\",\n  \"role\": \"student\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "03 - Create Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Admin created (201)\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(data.role).to.eql(\"admin\");",
+                  "});",
+                  "pm.environment.set(\"admin_id\", data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Runner Admin\",\n  \"email\": \"admin_{{$timestamp}}_{{$randomInt}}@campus.edu\",\n  \"role\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "04 - Report Lost Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Lost item reported (201)\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(data.report_type).to.eql(\"lost\");",
+                  "    pm.expect(data.status).to.eql(\"lost\");",
+                  "});",
+                  "pm.environment.set(\"lost_item_id\", data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Runner Lost Keys\",\n  \"description\": \"Keychain with red tag\",\n  \"category\": \"Keys\",\n  \"location\": \"Science Block\",\n  \"reported_by_id\": {{student_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/items/lost",
+              "host": ["{{base_url}}"],
+              "path": ["items", "lost"]
+            }
+          }
+        },
+        {
+          "name": "05 - Report Found Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Found item reported (201)\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(data.report_type).to.eql(\"found\");",
+                  "    pm.expect(data.status).to.eql(\"found\");",
+                  "});",
+                  "pm.environment.set(\"found_item_id\", data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Runner Found Watch\",\n  \"description\": \"Black digital watch\",\n  \"category\": \"Accessories\",\n  \"location\": \"Sports Complex\",\n  \"reported_by_id\": {{admin_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/items/found",
+              "host": ["{{base_url}}"],
+              "path": ["items", "found"]
+            }
+          }
+        },
+        {
+          "name": "06 - Search Found Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Search returns matching item (200)\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(data).to.be.an(\"array\");",
+                  "    pm.expect(data.length).to.be.at.least(1);",
+                  "    const foundIds = data.map(item => item.id);",
+                  "    pm.expect(foundIds).to.include(pm.environment.get(\"found_item_id\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/search?name=Runner Found Watch",
+              "host": ["{{base_url}}"],
+              "path": ["items", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Runner Found Watch"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "07 - Submit Ownership Claim",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Claim submitted as pending (201)\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(data.status).to.eql(\"pending\");",
+                  "});",
+                  "pm.environment.set(\"claim_id\", data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": {{found_item_id}},\n  \"claimant_id\": {{student_id}},\n  \"proof_description\": \"Black digital watch with scratched clasp\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/claims",
+              "host": ["{{base_url}}"],
+              "path": ["claims"]
+            }
+          }
+        },
+        {
+          "name": "08 - Admin Approves Claim",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Claim approved (200)\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(data.status).to.eql(\"approved\");",
+                  "    pm.expect(data.reviewed_at).to.not.be.null;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"admin_id\": {{admin_id}},\n  \"status\": \"approved\",\n  \"admin_notes\": \"Verified clasp scratch in person\",\n  \"mark_returned\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/{{claim_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "{{claim_id}}"]
+            }
+          }
+        },
+        {
+          "name": "09 - Verify Item Marked Returned",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Item status updated to returned (200)\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(data.status).to.eql(\"returned\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/{{found_item_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["items", "{{found_item_id}}"]
+            }
+          }
+        },
+        {
+          "name": "10 - Delete Unclaimed Lost Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Lost item deleted (200)\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(data.message).to.include(\"has been deleted\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/items/{{lost_item_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["items", "{{lost_item_id}}"]
+            }
+          }
+        },
+        {
+          "name": "11 - Verify Returned Item Cannot Be Claimed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.test(\"Blocks claim on returned item (400)\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(data.detail).to.include(\"already been returned\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item_id\": {{found_item_id}},\n  \"claimant_id\": {{student_id}},\n  \"proof_description\": \"Trying to claim an already returned watch\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/claims",
+              "host": ["{{base_url}}"],
+              "path": ["claims"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

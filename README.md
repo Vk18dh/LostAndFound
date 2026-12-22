@@ -43,6 +43,9 @@ smart_campus/
 │       ├── __init__.py
 │       ├── item_service.py      # Business logic & DB queries for items
 │       └── claim_service.py     # Business logic & admin approval workflow for claims
+├── postman/
+│   ├── Campus_Lost_and_Found.postman_collection.json
+│   └── Local_Campus_Lost_and_Found.postman_environment.json
 ├── .gitignore                   # Excludes venv/, __pycache__/, and *.db from Git
 ├── requirements.txt             # Python dependencies
 └── README.md
@@ -105,20 +108,20 @@ smart_campus/
 
 ## Postman Concepts Studied & Practiced
 
-### Practiced Across Phases 1–6
+### Manual Testing & Postman Basics (Phases 1–7)
 - **Requests vs. Responses**: Understanding what a client sends (method, URL, headers, body) vs. what the backend returns (status code, response body, headers, response time, and size).
 - **HTTP Methods in Postman**: Selecting `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` from the request method dropdown and knowing when each is used.
-- **URL & Path Variables**: Entering local endpoints (`http://127.0.0.1:8000/...`) and passing resource IDs in paths (`/users/1`, `/items/2`, `/claims/1`).
+- **URL & Path Variables**: Entering local endpoints (`http://127.0.0.1:8000/...`) and using Postman Path Variables (`:user_id`, `:item_id`, `:claim_id`).
 - **Query Parameters (`Params` Tab)**: Building filtered search requests (`/items/search?name=wallet&location=library`, `/claims?status=approved`) using key-value rows in Postman's **Params** tab.
-- **Request Bodies (`Body` → `raw` → `JSON`)**: Sending structured JSON payloads for creating users, reporting lost/found items, updating items, and submitting/reviewing claims.
-- **Headers**: Observing how Postman automatically sets `Content-Type: application/json` for raw JSON requests and inspecting server response headers (`content-type`, `server`, `content-length`).
-- **Reading Status Codes & Error Payloads**: Distinguishing successful responses (`200 OK`, `201 Created`) from client/business errors (`400`, `403`, `404`, `405`, `409`, `422`) through both happy-path and deliberately invalid test requests.
+- **Request Bodies (`Body` → `raw` → `JSON` vs. `form-data`)**: Sending structured JSON payloads (`application/json`) vs. form/file-upload payloads (`multipart/form-data`).
+- **Headers & Authorization**: Understanding automatic `Content-Type` headers, response headers, and `No Auth` vs. `Bearer Token` authentication.
+- **Collections & Folders**: Grouping all 15 endpoints cleanly into `01 - System`, `02 - Users`, `03 - Items`, and `04 - Claims`.
 
-### Upcoming in Phases 7–9
-- **Collections & Folders**: Grouping requests cleanly by resource (`System`, `Users`, `Items`, `Claims`).
-- **Variables (Environment & Collection Variables)**: Reusing `base_url` and saving dynamic IDs (`user_id`, `item_id`, `claim_id`) across chained requests.
-- **Automated Test Scripts & Assertions**: Writing JavaScript `pm.test(...)` and `pm.expect(...)` checks inside Postman's **Scripts / Tests** tab.
-- **Collection Runner & Exportable Collection**: Running the entire API test suite automatically in sequence and exporting a shareable Postman `.json` collection file.
+### Automated Testing & Collection Runner (Phases 8–9)
+- **Collection vs. Environment Variables**: Using `{{base_url}}` and dynamic runtime IDs (`{{student_id}}`, `{{admin_id}}`, `{{lost_item_id}}`, `{{found_item_id}}`, `{{claim_id}}`) in `Local - Campus Lost & Found`.
+- **Dynamic Built-In Variables**: Using `{{$timestamp}}` and `{{$randomInt}}` to generate unique emails on repeated test runs.
+- **Post-Response Test Scripts (`pm.test`, `pm.expect`)**: Writing automated JavaScript assertions for status codes (`200`, `201`, `400`), JSON fields, array contents, and request chaining (`pm.environment.set(...)`).
+- **Collection Runner & Exported Collection**: Running the entire `05 - Automated E2E Suite` end-to-end automatically and packaging importable `.json` Collection + Environment files.
 
 ---
 
@@ -168,6 +171,18 @@ To stop the server, press `Ctrl + C` in the terminal.
 
 ---
 
+## How to Import & Run the Postman Collection
+
+1. Open **Postman** and click **Import** (top-left).
+2. Drag and drop (or select) both files from `postman/`:
+   - `postman/Campus_Lost_and_Found.postman_collection.json`
+   - `postman/Local_Campus_Lost_and_Found.postman_environment.json`
+3. In the top-right **Environment** dropdown, select **`Local - Campus Lost & Found`**.
+4. Make sure the FastAPI server is running (`uvicorn app.main:app --reload`).
+5. Hover over **`05 - Automated E2E Suite`** → **`...`** → **`Run folder`** → click **Run Campus Lost & Found API** to execute the full automated test suite!
+
+---
+
 ## Progress Tracker
 
 - [x] **Phase 1** – Project Setup
@@ -176,6 +191,6 @@ To stop the server, press `Ctrl + C` in the terminal.
 - [x] **Phase 4** – Item APIs
 - [x] **Phase 5** – Claim APIs
 - [x] **Phase 6** – Error Handling
-- [ ] **Phase 7** – Postman Manual Testing & Collections
-- [ ] **Phase 8** – Automated Testing (Postman Scripts, Assertions & Collection Runner)
-- [ ] **Phase 9** – Final End-to-End Verification & Postman Collection Export
+- [x] **Phase 7** – Postman Manual Testing & Collections
+- [x] **Phase 8** – Automated Testing (Postman Scripts, Assertions & Collection Runner)
+- [x] **Phase 9** – Final End-to-End Verification & Postman Collection Export
